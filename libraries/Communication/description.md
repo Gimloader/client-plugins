@@ -1,4 +1,4 @@
-Communication is a runtime library that allows plugins to set up isolated messaging with other clients in the lobby. It does this using two methods: "aiming" your character's weapon when in-game, and sending large amounts of stickers when in the lobby. While they are under the same api, there are several important differences bertween them.
+Communication is a runtime library that allows plugins to set up isolated messaging with other clients in the lobby. It does this using two methods: "aiming" your character's weapon when in-game, and sending large amounts of stickers when in the lobby. While they are under the same api, there are several important differences between them.
 
 ## Aiming Messages (sent in-game)
 Aiming messages are either sent as a single angle, or split into multiple angles. Whenever you can, you want to send a message that fits into as few angles as possible for speed.
