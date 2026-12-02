@@ -5,6 +5,6 @@ export default officialScriptConfig({
     isLibrary: true,
     description: "Allows plugins to store and retrieve data from a creative map",
     input: "src/index.ts",
-    version: "1.0.0",
+    version: "1.0.1",
     gamemodes: ["2d"]
 });

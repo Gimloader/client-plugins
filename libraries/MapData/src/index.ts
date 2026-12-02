@@ -80,6 +80,7 @@ function getEarliestGridId() {
     return earliestGridId;
 }
 
+let createdGrid = false;
 function onJsonChange(json: string) {
     if(!json) return;
 
@@ -88,7 +89,7 @@ function onJsonChange(json: string) {
         const jsonState = parsed?.blocks?.blocks?.[0]?.state;
         if(!jsonState) return;
 
-        if(initialStateLoaded) {
+        if(initialStateLoaded || createdGrid) {
             // Trigger listeners based on what changed in the state
             for(const id in listeners) {
                 for(const key in listeners[id]) {
@@ -178,19 +179,20 @@ export default class MapData<T extends Record<string, any> = Record<string, any>
     }
 }
 
-let creatingGrid = false;
+let updating = false;
 async function updateData() {
-    if(!gridId) {
-        if(!creatingGrid) {
-            creatingGrid = true;
+    if(updating) return;
+    updating = true;
 
-            confirmDeviceCreated();
-            api.net.colyseus.send("CREATE_CODE_GRID", {
-                deviceId,
-                triggerType: "WHEN_TRIGGERED",
-                triggerValue: ""
-            });
-        }
+    if(!gridId) {
+        createdGrid = true;
+
+        confirmDeviceCreated();
+        api.net.colyseus.send("CREATE_CODE_GRID", {
+            deviceId,
+            triggerType: "WHEN_TRIGGERED",
+            triggerValue: ""
+        });
 
         await gridIdReady;
     }
@@ -231,6 +233,8 @@ async function updateData() {
         deviceId,
         gridId
     });
+
+    updating = false;
 }
 
 let devicePlaced = false;
