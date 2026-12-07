@@ -12,7 +12,8 @@ CreativeTools adds a variety of improvements to the creative editor. It is still
 * Find/replace for selected terrain
 * Command pallette commands to create various shapes out of terrain
 * Drag and drop for layers in the layer menu
-* A menu to hide/show devices based on layer
+* A menu to hide/show devices
+  * Can filter based on layer or based on device type
 
 The following features are also planned:
 

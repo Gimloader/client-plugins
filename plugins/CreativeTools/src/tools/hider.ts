@@ -5,12 +5,14 @@ export interface HideState {
     aboveHidden: boolean;
     primaryHidden: boolean;
     belowHidden: boolean;
+    hiddenDevices: string[];
 }
 
 let hideState: HideState = Object.assign({
     aboveHidden: false,
     primaryHidden: false,
-    belowHidden: false
+    belowHidden: false,
+    hiddenDevices: []
 }, api.storage.getValue("hideState", {}));
 
 api.rewriter.exposeVar("App-", {
@@ -87,6 +89,7 @@ function updateDeviceHidden(device: Gimloader.Stores.Device) {
     if(device.layers.layer === "DevicesAboveCharacters" && hideState.aboveHidden) shouldHide = true;
     else if(device.layers.layer === "DepthSortedCharactersAndDevices" && hideState.primaryHidden) shouldHide = true;
     else if(device.layers.layer === "DevicesUnderCharacters" && hideState.belowHidden) shouldHide = true;
+    if(hideState.hiddenDevices.includes(device.deviceOption.id)) shouldHide = true;
 
     if(shouldHide) hideDevice(device);
     else showDevice(device);
