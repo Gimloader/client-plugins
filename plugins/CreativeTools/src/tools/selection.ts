@@ -2,6 +2,7 @@ import type { PreviewTile, SelectedTile } from "../types";
 import { settings } from "../settings";
 import { addAction } from "./undo";
 import { getTerrainOptions } from "../util";
+import { isDeviceHidden } from "./hider";
 
 export const selectedTileIds: Set<string> = new Set();
 const selectedTiles: SelectedTile[] = [];
@@ -121,6 +122,12 @@ api.net.onLoad(() => {
     });
 
     api.patcher.before(multiselect, "updateSelectedDevicesOverlay", () => {
+        for(let i = multiselect.currentlySelectedDevices.length - 1; i >= 0; i--) {
+            if(isDeviceHidden(multiselect.currentlySelectedDevices[i])) {
+                multiselect.currentlySelectedDevices.splice(i, 1);
+            }
+        }
+
         if(multiselectMode === "devices") return;
 
         if(multiselect.selectedDevices.length + multiselect.currentlySelectedDevices.length + selectedTiles.length + currentlySelectedTiles.length > 0) {

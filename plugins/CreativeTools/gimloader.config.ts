@@ -4,8 +4,11 @@ export default officialScriptConfig({
     input: "src/index.ts",
     name: "CreativeTools",
     description: "Adds various quality of life improvements to the Creative editor",
-    version: "0.8.1",
+    version: "0.8.2",
     reloadRequired: "ingame",
     gamemodes: ["creative"],
-    changelog: ["[0.8.1] Added option to hide certain types of devices"]
+    changelog: [
+        "[0.8.1] Added option to hide certain types of devices",
+        "[0.8.2] Fixed hidden devices being selectable"
+    ]
 });

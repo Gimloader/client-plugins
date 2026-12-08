@@ -78,6 +78,14 @@ api.net.onLoad(() => {
     applyHideState();
 });
 
+export function isDeviceHidden(device: Gimloader.Stores.Device) {
+    if(device.layers.layer === "DevicesAboveCharacters" && hideState.aboveHidden) return true;
+    if(device.layers.layer === "DepthSortedCharactersAndDevices" && hideState.primaryHidden) return true;
+    if(device.layers.layer === "DevicesUnderCharacters" && hideState.belowHidden) return true;
+    if(hideState.hiddenDevices.includes(device.deviceOption.id)) return true;
+    return false;
+}
+
 function applyHideState() {
     for(const device of api.stores.phaser.scene.worldManager.devices.allDevices) {
         updateDeviceHidden(device);
@@ -85,13 +93,7 @@ function applyHideState() {
 }
 
 function updateDeviceHidden(device: Gimloader.Stores.Device) {
-    let shouldHide = false;
-    if(device.layers.layer === "DevicesAboveCharacters" && hideState.aboveHidden) shouldHide = true;
-    else if(device.layers.layer === "DepthSortedCharactersAndDevices" && hideState.primaryHidden) shouldHide = true;
-    else if(device.layers.layer === "DevicesUnderCharacters" && hideState.belowHidden) shouldHide = true;
-    if(hideState.hiddenDevices.includes(device.deviceOption.id)) shouldHide = true;
-
-    if(shouldHide) hideDevice(device);
+    if(isDeviceHidden(device)) hideDevice(device);
     else showDevice(device);
 }
 
