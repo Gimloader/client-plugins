@@ -49,3 +49,13 @@ export function safeParse(json: string, defaultVal: any) {
         return defaultVal;
     }
 }
+
+// No clue why these are the characters Gimkit uses
+const chars = "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict";
+export function nanoId() {
+    let id = "";
+    for(let i = 0; i < 21; i++) {
+        id += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return id;
+}

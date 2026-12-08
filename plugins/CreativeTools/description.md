@@ -14,6 +14,7 @@ CreativeTools adds a variety of improvements to the creative editor. It is still
 * Drag and drop for layers in the layer menu
 * A menu to hide/show devices
   * Can filter based on layer or based on device type
+* The ability to duplicate custom shapes
 
 The following features are also planned:
 
