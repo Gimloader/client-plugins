@@ -1,4 +1,4 @@
-CreativeTools adds a variety of improvements to the creative editor. It is still under active development. Currently, it gives the following:
+CreativeTools adds a variety of improvements to the creative editor. It adds the following features:
 
 * Command pallette commands to import/export the entire map or selection
 * Undo and redo for various actions
@@ -15,7 +15,3 @@ CreativeTools adds a variety of improvements to the creative editor. It is still
 * A menu to hide/show devices
   * Can filter based on layer or based on device type
 * The ability to duplicate custom shapes
-
-The following features are also planned:
-
-* Layer-based multiselect restriction
