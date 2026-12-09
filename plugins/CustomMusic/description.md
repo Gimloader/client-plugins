@@ -1,0 +1,1 @@
+CustomMusic allows maps to set custom music, which will then be heard by anyone else using CustomMusic. The music requires a URL to be loaded from, and can be entered in the "Music Track" section of Map Options.

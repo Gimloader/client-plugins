@@ -25,5 +25,5 @@
         "./shared/**/*.ts",
         "./shared/**/*.svelte",
         "./main.d.ts"
-    ]
+, "plugins/CustomMusic/src/index.tsx"    ]
 }

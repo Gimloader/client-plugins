@@ -1,0 +1,21 @@
+.use-custom-music {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.use-custom-music .ant-switch-checked {
+    background-color: #00c853 !important;
+}
+
+.custom-music-url {
+    border: 1px solid #6228ce;
+    border-radius: 8px;
+    color: white;
+    background-color: #3e1982;
+    outline: none;
+    padding: 4px 10px;
+    width: 100%;
+}
