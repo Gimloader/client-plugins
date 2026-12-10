@@ -10,20 +10,25 @@ MapData is a library which allows plugins to save arbitrary data to creative map
 const MapData = api.lib("MapData");
 
 api.net.onLoad(() => {
-    const mapData = new MapData("PluginName");
+    const mapData = new MapData("PluginName", {
+        someValue: 100,
+        otherValue: 150,
+        anotherValue: "hello"
+    });
 
-    const someValue = mapData.getValue("someValue");
-    const otherValue = mapData.getValue("otherValue", 100); // Optionally supply a default
+    const someValue = mapData.getValue("someValue"); // or, mapData.state.someValue
 
     const canChangeValues = mapData.canUpdate; // This can change if the user's permissions are updated
     if(canChangeValues) {
-        mapData.setValue("someValue", 50);
-        mapData.deleteValue("otherValue");
+        mapData.setValue("someValue", 50); // or, mapData.state.someValue = 50
     }
 
     // Fires a callback whenever a different person updates a value
-    mapData.listen("changeThis", (value) => console.log(value));
-    mapData.listen("alsoChangeThis", (value) => console.log(value), true); // Pass true to fire on initial state load too
+    mapData.listen("otherValue", (value) => console.log(value));
+
+    // Pass initial to fire when loading into a game, or when loading a plugin while in game
+    mapData.listen("anotherValue", (value) => console.log(value), { initial: true });
+    mapData.listen("someValue", (value) => console.log(value), { local: true });
 
     // Clean up listeners afterwards
     api.onStop(() => mapData.destroy());

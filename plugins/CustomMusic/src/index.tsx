@@ -1,32 +1,24 @@
 import "./styles.css";
 
-interface StoredMapData {
-    musicUrl: string;
-    useCustomMusic: boolean;
-}
-
 const MapData = api.lib("MapData");
-const mapData = new MapData<StoredMapData>("CustomMusic");
+const mapData = new MapData("CustomMusic", {
+    musicUrl: "",
+    useCustomMusic: false
+});
 
 const urlUpdateListeners = new Set<() => void>();
-let customUrl = "";
-let useCustomMusic = false;
-
-mapData.listen("musicUrl", (url) => {
-    customUrl = url ?? "";
+const fireListeners = () => {
     for(const listener of urlUpdateListeners) listener();
-}, true);
+};
 
-mapData.listen("useCustomMusic", (use) => {
-    useCustomMusic = use ?? false;
-    for(const listener of urlUpdateListeners) listener();
-}, true);
+mapData.listen("musicUrl", fireListeners, { local: true });
+mapData.listen("useCustomMusic", fireListeners, { local: true });
 
 api.rewriter.swapVar("MapOptionsDevice-", {
     find: /}\({}\),(\w{1,3})=/,
     callback: (getMusicUrl) => {
         return function(this: any) {
-            if(useCustomMusic && customUrl) return customUrl;
+            if(mapData.state.useCustomMusic && mapData.state.musicUrl) return mapData.state.musicUrl;
 
             return getMusicUrl.apply(this, arguments);
         };
@@ -64,12 +56,8 @@ function MusicSettingWrapper() {
         <>
             <div className="use-custom-music">
                 <GimkitSwitch
-                    checked={useCustomMusic}
-                    onChange={(checked: boolean) => {
-                        useCustomMusic = checked;
-                        mapData.setValue("useCustomMusic", useCustomMusic);
-                        for(const listener of urlUpdateListeners) listener();
-                    }}
+                    checked={mapData.state.useCustomMusic}
+                    onChange={(checked: boolean) => mapData.state.useCustomMusic = checked}
                 />
                 Use custom music URL
             </div>
@@ -77,12 +65,8 @@ function MusicSettingWrapper() {
                 type="text"
                 className="custom-music-url"
                 placeholder="Custom music URL"
-                value={customUrl}
-                onChange={(e) => {
-                    customUrl = e.target.value;
-                    mapData.setValue("musicUrl", customUrl);
-                    for(const listener of urlUpdateListeners) listener();
-                }}
+                value={mapData.state.musicUrl}
+                onChange={(e) => mapData.state.musicUrl = e.target.value}
             />
         </>
     );
