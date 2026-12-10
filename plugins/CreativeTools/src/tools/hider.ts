@@ -15,23 +15,32 @@ let hideState: HideState = Object.assign({
     hiddenDevices: []
 }, api.storage.getValue("hideState", {}));
 
+let GimkitButton: any;
+api.rewriter.exposeVar("ActionButton-", {
+    find: /\(\),(\w{1,3})=\w{1,3}=>{let\[/,
+    callback: (component) => GimkitButton = component
+});
+
 api.rewriter.exposeVar("App-", {
     check: "Eraser (Q)",
     find: /: flex-start;\n`,(\w{1,3})=/,
     callback: (component) => {
         api.patcher.afterReact(component.type, (_, __, returnVal) => {
             try {
-                const buttons = returnVal.props.children[0].props.children[0].props.children.props.children;
-                const newButton = api.React.cloneElement(buttons[1]) as any;
-                const newIcon = api.React.cloneElement(newButton.props.children) as any;
-                const newIconChild = api.React.cloneElement(newIcon.props.children) as any;
-                newButton.props.children = newIcon;
-                newIcon.props.children = newIconChild;
+                const newButton = api.React.createElement(GimkitButton, {
+                    tooltip: "Device Visibility",
+                    onClick: showHidingOptions,
+                    children: api.React.createElement("i", {
+                        className: "fas fa-eye"
+                    })
+                });
 
-                newIcon.props.tooltip = "Device Visibility";
-                newIcon.props.onClick = showHidingOptions;
-                newIconChild.props.name = "fas fa-eye";
-                buttons.push(newButton);
+                const buttons = returnVal.props.children[0].props.children[0];
+                if(buttons.props.children) {
+                    buttons.props.children.props.children.push(newButton);
+                } else {
+                    buttons.props.children = [newButton];
+                }
             } catch (e) {
                 api.logger.error(e);
             }
